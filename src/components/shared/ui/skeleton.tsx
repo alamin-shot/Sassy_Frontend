@@ -1,0 +1,8 @@
+// frontend/src/components/shared/ui/skeleton.tsx
+import { cn } from "@/lib/utils";
+
+export function Skeleton({ className }: { className?: string }) {
+  return (
+    <div className={cn("animate-shimmer rounded-lg bg-muted", className)} />
+  );
+}
