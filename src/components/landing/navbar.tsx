@@ -41,7 +41,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4">
           <Link href="/" className="group flex items-center gap-2">
-            <span className="text-xl font-bold bg-gradient-to-r from-primary via-violet-500 to-cyan-400 bg-clip-text text-transparent">
+            <span className="text-xl font-bold bg-linear-to-r from-primary via-violet-500 to-cyan-400 bg-clip-text text-transparent">
               SaaSify
             </span>
           </Link>
