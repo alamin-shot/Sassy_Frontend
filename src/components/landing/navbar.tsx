@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/shared/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight, Sparkles } from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import NavbarAuthGroup from "../shared/ui/navbar-auth-group";
 
@@ -61,33 +61,51 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 bg-muted/50 backdrop-blur-sm rounded-full p-1 border">
+          <nav className="hidden md:flex items-center gap-0.5 bg-neutral-950/80 backdrop-blur-xl rounded-full p-1 border border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.03)]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative"
+                className="relative group/nav"
                 onMouseEnter={() => setHoveredNav(link.label)}
                 onMouseLeave={() => setHoveredNav(null)}
               >
                 <motion.span
-                  className={`relative block px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300 z-10 ${
+                  className={`relative block px-6 py-2 text-sm font-medium rounded-full transition-all duration-300 z-10 cursor-pointer ${
                     hoveredNav === link.label
-                      ? "text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-white"
+                      : "text-white/50 hover:text-white/80"
                   }`}
                 >
+                  {/* Single combined active pill — gradient + contained shimmer */}
                   {hoveredNav === link.label && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-primary rounded-full -z-10"
+                      className="absolute inset-0 rounded-full overflow-hidden -z-10"
                       transition={{
                         type: "spring",
-                        bounce: 0.2,
+                        bounce: 0.15,
+                        duration: 0.6,
+                      }}
+                    >
+                      <span className="absolute inset-0 bg-gradient-to-r from-primary/80 to-violet-500/80 shadow-[0_0_20px_rgba(59,130,246,0.3)]" />
+                      <span className="absolute inset-0 animate-[shimmer_1.5s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                    </motion.span>
+                  )}
+
+                  {/* Dot indicator */}
+                  {hoveredNav === link.label && (
+                    <motion.span
+                      layoutId="nav-dot"
+                      className="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]"
+                      transition={{
+                        type: "spring",
+                        bounce: 0.3,
                         duration: 0.5,
                       }}
                     />
                   )}
+
                   {link.label}
                 </motion.span>
               </Link>
