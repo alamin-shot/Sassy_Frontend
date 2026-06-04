@@ -3,11 +3,11 @@
 
 import { useAdminProjects } from "@/features/admin/hooks/use-admin-projects";
 
-import type { DataTableColumn } from "@/components/shared/data-table/columns.types";
+import type { DataTableColumn } from "@/components/shared/data-table/columns.types"
 import type { AdminProject } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate } from "@/lib/utils";
-import DataTable from "@/components/shared/data-table/data-table";
+import DataTable from "@/components/shared/data-table/data-table"
 
 const columns: DataTableColumn<AdminProject>[] = [
   { accessorKey: "name", header: "Name" },

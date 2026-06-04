@@ -5,8 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useInviteMember } from "@/features/user/hooks/use-teams";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 
 const inviteSchema = z.object({
   email: z.string().email(),

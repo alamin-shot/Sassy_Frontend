@@ -4,9 +4,9 @@
 import { useParams } from "next/navigation";
 import { useProject } from "@/features/user/hooks/use-projects";
 import { useProjectTasks } from "@/features/user/hooks/use-tasks";
-import TaskForm from "@/components/user/tasks/task-form";
-import KanbanBoard from "@/components/user/tasks/kanban-board";
-import { Skeleton } from "@/components/shared/ui/skeleton";
+import TaskForm from "@/components/user/tasks/task-form"
+import KanbanBoard from "@/components/user/tasks/kanban-board"
+import { Skeleton } from "@/components/shared/ui/skeleton"
 
 export default function ProjectTasksPage() {
   const { id } = useParams<{ id: string }>();

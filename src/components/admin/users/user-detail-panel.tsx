@@ -1,6 +1,6 @@
 // frontend/src/components/admin/users/user-detail-panel.tsx
 import type { AdminUser } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate } from "@/lib/utils";
 import Image from "next/image";
 

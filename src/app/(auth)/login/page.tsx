@@ -1,5 +1,5 @@
-import AuthCardWrapper from "@/components/auth/auth-card";
-import LoginForm from "@/components/auth/login-form";
+import AuthCardWrapper from "@/components/auth/auth-card"
+import LoginForm from "@/components/auth/login-form"
 
 export default function LoginPage() {
   return (

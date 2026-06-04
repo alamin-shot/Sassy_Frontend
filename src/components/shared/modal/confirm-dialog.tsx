@@ -2,7 +2,7 @@
 "use client";
 
 import ModalWrapper from "./modal-wrapper";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 
 interface ConfirmDialogProps {
   open: boolean;

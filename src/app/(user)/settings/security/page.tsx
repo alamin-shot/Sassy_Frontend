@@ -1,5 +1,5 @@
 // frontend/src/app/(user)/settings/security/page.tsx
-import PasswordForm from "@/components/user/settings/password-form";
+import PasswordForm from "@/components/user/settings/password-form"
 
 export default function SecurityPage() {
   return (

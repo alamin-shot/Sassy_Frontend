@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useUpdateProfile } from "@/features/user/hooks/use-user-settings";
 import { useAppSelector } from "@/store/hooks";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 
 const profileSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),

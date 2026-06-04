@@ -1,9 +1,9 @@
 // frontend/src/app/(user)/layout.tsx
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import Sidebar from "@/components/user/layout/sidebar";
-import Topbar from "@/components/user/layout/topbar";
-import MobileNav from "@/components/user/layout/mobile-nav";
+import Sidebar from "@/components/user/layout/sidebar"
+import Topbar from "@/components/user/layout/topbar"
+import MobileNav from "@/components/user/layout/mobile-nav"
 
 export default async function UserLayout({
   children,

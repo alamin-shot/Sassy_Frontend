@@ -1,5 +1,5 @@
-import AuthCardWrapper from "@/components/auth/auth-card";
-import RegisterForm from "@/components/auth/register-form";
+import AuthCardWrapper from "@/components/auth/auth-card"
+import RegisterForm from "@/components/auth/register-form"
 
 export default function RegisterPage() {
   return (

@@ -1,5 +1,5 @@
 // frontend/src/components/user/dashboard/stats-grid.tsx
-import StatCard from "@/components/shared/stat-card";
+import StatCard from "@/components/shared/stat-card"
 import { FolderKanban, CheckCircle2, Users, CalendarCheck } from "lucide-react";
 import type { DashboardStats } from "@/types";
 

@@ -1,7 +1,7 @@
 // frontend/src/components/admin/users/suspend-dialog.tsx
 "use client";
 
-import ConfirmDialog from "@/components/shared/modal/confirm-dialog";
+import ConfirmDialog from "@/components/shared/modal/confirm-dialog"
 import type { AdminUser } from "@/types";
 import { useUpdateUserStatus } from "@/features/admin/hooks/use-admin-users";
 

@@ -3,10 +3,10 @@
 
 import { useAdminStats } from "@/features/admin/hooks/use-admin-stats";
 import { useAdminUsers } from "@/features/admin/hooks/use-admin-users";
-import PlatformStats from "@/components/admin/dashboard/platform-stats";
-import GrowthChart from "@/components/admin/dashboard/growth-chart";
-import RecentSignups from "@/components/admin/dashboard/recent-signups";
-import { Skeleton } from "@/components/shared/ui/skeleton";
+import PlatformStats from "@/components/admin/dashboard/platform-stats"
+import GrowthChart from "@/components/admin/dashboard/growth-chart"
+import RecentSignups from "@/components/admin/dashboard/recent-signups"
+import { Skeleton } from "@/components/shared/ui/skeleton"
 
 export default function AdminDashboardPage() {
   const { data: stats, isLoading: statsLoading } = useAdminStats();

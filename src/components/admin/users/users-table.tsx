@@ -3,11 +3,11 @@
 
 import { useAdminUsers } from "@/features/admin/hooks/use-admin-users";
 
-import type { DataTableColumn } from "@/components/shared/data-table/columns.types";
+import type { DataTableColumn } from "@/components/shared/data-table/columns.types"
 import type { AdminUser } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 
-import DataTable from "@/components/shared/data-table/data-table";
+import DataTable from "@/components/shared/data-table/data-table"
 import UserActionsMenu from "./user-actions-menu";
 
 const columns: DataTableColumn<AdminUser>[] = [

@@ -1,5 +1,5 @@
 // frontend/src/components/admin/dashboard/platform-stats.tsx
-import StatCard from "@/components/shared/stat-card";
+import StatCard from "@/components/shared/stat-card"
 import { Users, FolderKanban, CheckCircle2, TrendingUp } from "lucide-react";
 import type { AdminStats } from "@/types";
 

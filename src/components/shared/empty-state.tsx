@@ -1,5 +1,5 @@
 // frontend/src/components/shared/empty-state.tsx
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { type LucideIcon, FolderOpen } from "lucide-react";
 
 interface EmptyStateProps {

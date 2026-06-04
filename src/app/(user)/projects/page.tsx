@@ -2,10 +2,10 @@
 "use client";
 
 import { useProjects } from "@/features/user/hooks/use-projects";
-import ProjectGrid from "@/components/user/projects/project-grid";
-import ProjectList from "@/components/user/projects/project-list";
-import { Button } from "@/components/shared/ui/button";
-import { Skeleton } from "@/components/shared/ui/skeleton";
+import ProjectGrid from "@/components/user/projects/project-grid"
+import ProjectList from "@/components/user/projects/project-list"
+import { Button } from "@/components/shared/ui/button"
+import { Skeleton } from "@/components/shared/ui/skeleton"
 import Link from "next/link";
 import { useState } from "react";
 import { LayoutGrid, List } from "lucide-react";

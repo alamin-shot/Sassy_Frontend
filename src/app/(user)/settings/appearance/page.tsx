@@ -1,5 +1,5 @@
 // frontend/src/app/(user)/settings/appearance/page.tsx
-import AppearanceToggle from "@/components/user/settings/appearance-toggle";
+import AppearanceToggle from "@/components/user/settings/appearance-toggle"
 
 export default function AppearancePage() {
   return (

@@ -1,11 +1,11 @@
 "use client";
 
 import { useDashboard } from "@/features/user/hooks/use-dashboard";
-import StatsGrid from "@/components/user/dashboard/stats-grid";
-import RecentTasks from "@/components/user/dashboard/recent-tasks";
-import ActivityFeed from "@/components/user/dashboard/activity-feed";
-import QuickActions from "@/components/user/dashboard/quick-actions";
-import { Skeleton } from "@/components/shared/ui/skeleton";
+import StatsGrid from "@/components/user/dashboard/stats-grid"
+import RecentTasks from "@/components/user/dashboard/recent-tasks"
+import ActivityFeed from "@/components/user/dashboard/activity-feed"
+import QuickActions from "@/components/user/dashboard/quick-actions"
+import { Skeleton } from "@/components/shared/ui/skeleton"
 
 export default function DashboardPage() {
   const { stats, activity, recentTasks, isLoading } = useDashboard();

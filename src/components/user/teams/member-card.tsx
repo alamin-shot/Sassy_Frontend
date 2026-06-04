@@ -1,7 +1,7 @@
 // frontend/src/components/user/teams/member-card.tsx
 import type { TeamMember } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
-import { Button } from "@/components/shared/ui/button";
+import { Badge } from "@/components/shared/ui/badge"
+import { Button } from "@/components/shared/ui/button"
 import { X } from "lucide-react";
 import Image from "next/image";
 

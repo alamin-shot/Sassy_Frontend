@@ -1,5 +1,5 @@
 // frontend/src/components/shared/skeleton/card-skeleton.tsx
-import { Skeleton } from "@/components/shared/ui/skeleton";
+import { Skeleton } from "@/components/shared/ui/skeleton"
 
 export default function CardSkeleton() {
   return (

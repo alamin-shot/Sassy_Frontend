@@ -5,8 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useChangePassword } from "@/features/user/hooks/use-user-settings";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 
 const passwordSchema = z.object({
   oldPassword: z.string().min(1, "Current password is required"),

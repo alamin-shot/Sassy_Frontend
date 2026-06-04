@@ -5,8 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { registerSchema, RegisterFormData } from "@/validations/auth.schemas";
 import { useRegister } from "@/features/auth/hooks/use-register";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 import Link from "next/link";
 import { User, Mail, Lock, Loader2, ArrowRight } from "lucide-react";
 

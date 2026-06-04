@@ -2,7 +2,7 @@
 "use client";
 
 import { Component, type ReactNode } from "react";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 
 interface Props {
   children: ReactNode;

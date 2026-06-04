@@ -4,8 +4,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { getRecentTasks } from "@/features/user/services/dashboard.service";
 import { taskKeys } from "@/lib/query-keys";
-import { Skeleton } from "@/components/shared/ui/skeleton";
-import { Badge } from "@/components/shared/ui/badge";
+import { Skeleton } from "@/components/shared/ui/skeleton"
+import { Badge } from "@/components/shared/ui/badge"
 import type { Task } from "@/types";
 
 export default function TasksPage() {

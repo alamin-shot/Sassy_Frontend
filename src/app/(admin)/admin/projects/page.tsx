@@ -2,7 +2,7 @@
 "use client";
 
 import { useAdminProjects } from "@/features/admin/hooks/use-admin-projects";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate } from "@/lib/utils";
 
 export default function AdminProjectsPage() {

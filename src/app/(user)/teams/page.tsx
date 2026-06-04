@@ -1,5 +1,5 @@
-import InviteForm from "@/components/user/teams/invite-form";
-import TeamMemberList from "@/components/user/teams/team-member-list";
+import InviteForm from "@/components/user/teams/invite-form"
+import TeamMemberList from "@/components/user/teams/team-member-list"
 
 export default function TeamsPage() {
   return (

@@ -2,7 +2,7 @@
 "use client";
 
 import { useLogout } from "@/features/auth/hooks/use-logout";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { LogOut } from "lucide-react";
 
 export default function AdminTopbar() {

@@ -1,5 +1,5 @@
 // frontend/src/app/(user)/settings/profile/page.tsx
-import ProfileForm from "@/components/user/settings/profile-form";
+import ProfileForm from "@/components/user/settings/profile-form"
 
 export default function ProfilePage() {
   return (

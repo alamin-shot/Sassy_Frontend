@@ -1,5 +1,5 @@
 // frontend/src/components/landing/cta-section.tsx
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 

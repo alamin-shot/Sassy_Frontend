@@ -1,4 +1,4 @@
-import { Input } from "@/components/shared/ui/input";
+import { Input } from "@/components/shared/ui/input"
 
 interface ToolbarProps {
   searchPlaceholder?: string;

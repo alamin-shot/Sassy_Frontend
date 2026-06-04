@@ -8,8 +8,8 @@ import {
   ResetPasswordFormData,
 } from "@/validations/auth.schemas";
 import { useResetPassword } from "@/features/auth/hooks/use-reset-password";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 import { useParams } from "next/navigation";
 
 export default function ResetPasswordForm() {

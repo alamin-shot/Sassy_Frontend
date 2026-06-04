@@ -5,8 +5,8 @@ import {
   useAdminUsers,
   useUpdateUserStatus,
 } from "@/features/admin/hooks/use-admin-users";
-import { Button } from "@/components/shared/ui/button";
-import { Badge } from "@/components/shared/ui/badge";
+import { Button } from "@/components/shared/ui/button"
+import { Badge } from "@/components/shared/ui/badge"
 
 export default function AdminUsersPage() {
   const { data: users, isLoading } = useAdminUsers();

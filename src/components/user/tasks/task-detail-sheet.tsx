@@ -1,9 +1,9 @@
 // frontend/src/components/user/tasks/task-detail-sheet.tsx
 "use client";
 
-import ModalWrapper from "@/components/shared/modal/modal-wrapper";
+import ModalWrapper from "@/components/shared/modal/modal-wrapper"
 import type { Task } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate } from "@/lib/utils";
 import Image from "next/image";
 

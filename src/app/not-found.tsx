@@ -1,6 +1,6 @@
 // frontend/src/app/not-found.tsx
 import Link from "next/link";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 
 export default function NotFoundPage() {
   return (

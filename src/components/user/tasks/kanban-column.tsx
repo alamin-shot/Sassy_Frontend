@@ -4,7 +4,7 @@
 import { Droppable } from "@hello-pangea/dnd";
 import KanbanCard from "./kanban-card";
 import type { Task, TaskStatus } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 
 const columnTitles: Record<TaskStatus, string> = {
   todo: "To Do",

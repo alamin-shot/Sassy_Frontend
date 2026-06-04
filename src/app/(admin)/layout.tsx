@@ -1,8 +1,8 @@
 // frontend/src/app/(admin)/layout.tsx
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import AdminSidebar from "@/components/admin/layout/admin-sidebar";
-import AdminTopbar from "@/components/admin/layout/admin-topbar";
+import AdminSidebar from "@/components/admin/layout/admin-sidebar"
+import AdminTopbar from "@/components/admin/layout/admin-topbar"
 
 export default async function AdminLayout({
   children,

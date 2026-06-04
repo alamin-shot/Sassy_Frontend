@@ -1,7 +1,7 @@
 // frontend/src/components/user/projects/project-list.tsx
 import Link from "next/link";
 import type { Project } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate } from "@/lib/utils";
 
 export default function ProjectList({ projects }: { projects: Project[] }) {

@@ -1,7 +1,7 @@
 // frontend/src/components/user/projects/project-members.tsx
 import type { Project } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
-import { Button } from "@/components/shared/ui/button";
+import { Badge } from "@/components/shared/ui/badge"
+import { Button } from "@/components/shared/ui/button"
 import { X } from "lucide-react";
 import { useState } from "react";
 

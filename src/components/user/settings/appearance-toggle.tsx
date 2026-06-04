@@ -2,7 +2,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { Sun, Moon, Monitor } from "lucide-react";
 import { useEffect, useState } from "react";
 

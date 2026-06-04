@@ -1,5 +1,5 @@
 // frontend/src/components/shared/data-table/data-table-pagination.tsx
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PaginationProps {

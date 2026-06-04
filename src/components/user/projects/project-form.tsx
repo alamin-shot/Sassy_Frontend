@@ -8,8 +8,8 @@ import {
   CreateProjectForm,
 } from "@/validations/project.schemas";
 import { useCreateProject } from "@/features/user/hooks/use-projects";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 import { useRouter } from "next/navigation";
 
 export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {

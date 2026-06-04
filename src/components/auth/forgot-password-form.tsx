@@ -8,8 +8,8 @@ import {
   ForgotPasswordFormData,
 } from "@/validations/auth.schemas";
 import { useForgotPassword } from "@/features/auth/hooks/use-forgot-password";
-import { Button } from "@/components/shared/ui/button";
-import { Input } from "@/components/shared/ui/input";
+import { Button } from "@/components/shared/ui/button"
+import { Input } from "@/components/shared/ui/input"
 import Link from "next/link";
 
 export default function ForgotPasswordForm() {

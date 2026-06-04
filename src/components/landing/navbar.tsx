@@ -1,11 +1,11 @@
-// frontend/src/components/landing/navbar.tsx
 "use client";
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/shared/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import NavbarAuthGroup from "../shared/ui/navbar-auth-group";
 
 const navLinks = [
   { href: "#features", label: "Features" },
@@ -16,6 +16,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -40,42 +41,62 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4">
-          <Link href="/" className="group flex items-center gap-2">
-            <span className="text-xl font-bold bg-linear-to-r from-primary via-violet-500 to-cyan-400 bg-clip-text text-transparent">
-              SaaSify
+          {/* Logo */}
+          <Link href="/" className="group flex items-center gap-2.5">
+            <div className="relative w-9 h-9">
+              <div className="absolute inset-0 bg-linear-to-br from-primary to-violet-500 rounded-xl rotate-6 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500" />
+              <div className="absolute inset-0 bg-linear-to-br from-primary to-cyan-400 rounded-xl -rotate-3 group-hover:-rotate-6 group-hover:scale-95 transition-all duration-500" />
+              <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-lg rotate-100 hover:rotate-0 transition-all duration-500">
+                S
+              </span>
+            </div>
+            <span className="text-xl font-bold tracking-tight">
+              <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent font-extrabold">
+                SaaS
+              </span>
+              <span className="text-foreground bg-linear-to-r from-indigo-500 via-purple-500 text-transparent bg-clip-text font-extrabold">
+                ify
+              </span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1 bg-muted/50 backdrop-blur-sm rounded-full p-1 border">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
+                className="relative"
+                onMouseEnter={() => setHoveredNav(link.label)}
+                onMouseLeave={() => setHoveredNav(null)}
               >
-                {link.label}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-3/4" />
+                <motion.span
+                  className={`relative block px-5 py-2 text-sm font-medium rounded-full transition-colors duration-300 z-10 ${
+                    hoveredNav === link.label
+                      ? "text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {hoveredNav === link.label && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 bg-primary rounded-full -z-10"
+                      transition={{
+                        type: "spring",
+                        bounce: 0.2,
+                        duration: 0.5,
+                      }}
+                    />
+                  )}
+                  {link.label}
+                </motion.span>
               </Link>
             ))}
           </nav>
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <Link href="/login">
-              <Button variant="ghost" size="sm" className="hover:bg-primary/10">
-                Sign in
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button
-                size="sm"
-                className="shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow"
-              >
-                Start free
-                <ChevronRight className="ml-1 h-4 w-4" />
-              </Button>
-            </Link>
+            <NavbarAuthGroup />
           </div>
 
           {/* Mobile Toggle */}
@@ -86,10 +107,7 @@ export default function Navbar() {
           >
             <motion.div
               animate={mobileOpen ? "open" : "closed"}
-              variants={{
-                open: { rotate: 90 },
-                closed: { rotate: 0 },
-              }}
+              variants={{ open: { rotate: 90 }, closed: { rotate: 0 } }}
               transition={{ duration: 0.2 }}
             >
               {mobileOpen ? (
@@ -128,7 +146,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium hover:bg-accent transition-colors"
+                      className="flex items-center justify-between px-4 py-3 rounded-xl text-lg font-medium hover:bg-primary/10 hover:text-primary transition-all"
                     >
                       {link.label}
                       <ChevronRight className="h-5 w-5 text-muted-foreground" />
@@ -136,9 +154,12 @@ export default function Navbar() {
                   </motion.div>
                 ))}
               </nav>
-              <div className="mt-auto flex flex-col gap-3">
+              <div className="mt-auto flex flex-col gap-3 ">
                 <Link href="/login" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full">
+                  <Button
+                    variant="outline"
+                    className="w-full shadow-lg shadow-primary/25"
+                  >
                     Sign in
                   </Button>
                 </Link>

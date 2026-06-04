@@ -1,6 +1,6 @@
 // frontend/src/components/user/projects/project-header.tsx
 import type { Project } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { Users } from "lucide-react";
 import Image from "next/image";
 

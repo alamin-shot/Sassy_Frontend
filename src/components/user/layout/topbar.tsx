@@ -4,7 +4,7 @@
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { toggleSidebar } from "@/store/slices/ui.slice";
 import { useLogout } from "@/features/auth/hooks/use-logout";
-import { Button } from "@/components/shared/ui/button";
+import { Button } from "@/components/shared/ui/button"
 import { Menu, LogOut, User } from "lucide-react";
 import Link from "next/link";
 

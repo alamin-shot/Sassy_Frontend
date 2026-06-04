@@ -4,7 +4,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import type { Project } from "@/types";
-import { Badge } from "@/components/shared/ui/badge";
+import { Badge } from "@/components/shared/ui/badge"
 import { formatDate, truncate } from "@/lib/utils";
 
 export default function ProjectCard({ project }: { project: Project }) {
