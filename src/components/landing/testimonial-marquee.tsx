@@ -14,9 +14,9 @@ export default function TestimonialMarquee() {
   return (
     <section className="relative py-24 overflow-hidden">
       {/* Background bursts */}
-      <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[150px] animate-pulse-slow pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-[400px] h-[400px] bg-violet-500/8 rounded-full blur-[120px] animate-pulse-slower pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-20 w-125 h-125 bg-primary/8 rounded-full blur-[150px] animate-pulse-slow pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-20 w-100 h-100 bg-violet-500/8 rounded-full blur-[120px] animate-pulse-slower pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-cyan-500/5 rounded-full blur-[180px] pointer-events-none" />
 
       <div ref={ref} className="relative">
         {/* Header */}
@@ -38,7 +38,7 @@ export default function TestimonialMarquee() {
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
             Loved by{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-400 via-orange-400 to-rose-400">
               teams everywhere
             </span>
           </h2>
@@ -48,17 +48,20 @@ export default function TestimonialMarquee() {
         </motion.div>
 
         {/* Row 1 — scrolls left */}
-        <div className="flex gap-5 mb-5 animate-[marquee-left_40s_linear_infinite] hover:[animation-play-state:paused]">
+        <div className="flex gap-5 mb-5 animate-[marquee-left_40s_linear_infinite] hover:paused">
           {[...testimonials, ...testimonials].map((t, i) => (
             <TestimonialCard key={`left-${i}`} {...t} />
           ))}
         </div>
 
         {/* Row 2 — scrolls right, offset start */}
-        <div className="flex gap-5 animate-[marquee-right_45s_linear_infinite] hover:[animation-play-state:paused]">
-          {[...testimonials.reverse(), ...testimonials].map((t, i) => (
-            <TestimonialCard key={`right-${i}`} {...t} />
-          ))}
+        <div className="flex gap-5 animate-[marquee-right_45s_linear_infinite] hover:paused">
+          {[...testimonials]
+            .reverse()
+            .concat([...testimonials])
+            .map((t, i) => (
+              <TestimonialCard key={`right-${i}`} {...t} />
+            ))}
         </div>
       </div>
     </section>
@@ -74,7 +77,7 @@ function TestimonialCard({
   color,
 }: (typeof testimonials)[number]) {
   return (
-    <div className="group/card flex-shrink-0 w-80 rounded-2xl border border-white/10 bg-card/70 backdrop-blur-sm p-5 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 hover:-translate-y-1">
+    <div className="group/card shrink-0 w-80 rounded-2xl border border-white/10 bg-card/70 backdrop-blur-sm p-5 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 hover:-translate-y-1">
       {/* Quote icon */}
       <Quote className="h-6 w-6 text-muted-foreground/30 mb-3 group-hover/card:text-primary/40 transition-colors duration-500" />
 
@@ -94,7 +97,7 @@ function TestimonialCard({
       <div className="flex items-center gap-3">
         {/* Avatar with gradient ring */}
         <div
-          className={`relative rounded-full p-[2px] bg-gradient-to-br ${color}`}
+          className={`relative rounded-full p-0.5 bg-linear-to-br ${color}`}
         >
           <Image
             src={avatar}

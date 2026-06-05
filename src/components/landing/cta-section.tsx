@@ -4,7 +4,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/shared/ui/button";
-import { ArrowRight, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 import CtaAnimation from "./cta-animation";
 
@@ -16,9 +16,9 @@ export default function CtaSection() {
     <section className="relative py-32 px-4 overflow-hidden">
       {/* Cinematic background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-primary/15 rounded-full blur-[150px] animate-pulse-slow" />
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-500/10 rounded-full blur-[120px] animate-pulse-slower" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slower" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 bg-primary/15 rounded-full blur-[150px] animate-pulse-slow" />
+        <div className="absolute top-0 right-0 w-100 h-100 bg-violet-500/10 rounded-full blur-[120px] animate-pulse-slower" />
+        <div className="absolute bottom-0 left-0 w-100 h-100 bg-cyan-500/10 rounded-full blur-[120px] animate-pulse-slower" />
       </div>
 
       {/* Floating stars */}
@@ -41,7 +41,7 @@ export default function CtaSection() {
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
             Ready to{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-violet-500 to-cyan-400 animate-gradient bg-[length:200%_200%]">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-violet-500 to-cyan-400 animate-gradient bg-size-[200%_200%]">
               transform
             </span>{" "}
             your workflow?

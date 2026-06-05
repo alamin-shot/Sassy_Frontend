@@ -33,6 +33,7 @@ export const fetchProject = async (id: string): Promise<Project> => {
 export const createProject = async (payload: {
   name: string;
   description?: string;
+  coverImage?: string | null;
 }): Promise<Project> => {
   const { data } = await api.post<Project>("/projects", payload);
   return data;

@@ -3,10 +3,11 @@
 
 import { useProject } from "@/features/user/hooks/use-projects";
 import { useProjectTasks } from "@/features/user/hooks/use-tasks";
-import ProjectHeader from "@/components/user/projects/project-header"
 import KanbanBoard from "@/components/user/tasks/kanban-board"
 import { Skeleton } from "@/components/shared/ui/skeleton"
 import { useParams } from "next/navigation";
+import ProjectHeader from "@/components/user/projects/project-header";
+
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();

@@ -8,11 +8,28 @@ export interface Project {
   _id: string;
   name: string;
   description?: string;
-  owner: { _id: string; name: string; email: string; avatar?: string };
-  members: ProjectMember[];
+  coverImage?: string | null; 
+  owner: {
+    _id: string;
+    name: string;
+    email: string;
+    avatar?: string;
+  };
+  members: Array<{
+    user: {
+      _id: string;
+      name: string;
+      email: string;
+      avatar?: string;
+    };
+    role: string;
+  }>;
   status: "active" | "archived" | "deleted";
-  progress?: number; // computed client‑side from task counts
-  taskCount?: { total: number; completed: number };
+  progress?: number;
+  taskCount?: {
+    total: number;
+    completed: number;
+  };
   createdAt: string;
   updatedAt: string;
 }

@@ -1,4 +1,3 @@
-// frontend/src/features/user/services/teams.service.ts
 import api from "@/lib/axios";
 import { mockTeamMembers, mockDelay } from "@/lib/mock-data";
 import type { TeamMember } from "@/types";

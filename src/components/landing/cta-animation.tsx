@@ -53,7 +53,7 @@ export default function CtaAnimation() {
       <div className="absolute inset-0 rounded-2xl bg-primary/20 blur-xl animate-pulse-slow" />
 
       {/* Core icon */}
-      <div className="relative bg-gradient-to-br from-primary via-violet-500 to-cyan-500 rounded-2xl p-8 shadow-2xl shadow-primary/30 animate-[gradient-shift_4s_ease-in-out_infinite] bg-[length:200%_200%]">
+      <div className="relative bg-linear-to-br from-primary via-violet-500 to-cyan-500 rounded-2xl p-8 shadow-2xl shadow-primary/30 animate-[gradient-shift_4s_ease-in-out_infinite] bg-size-[200%_200%]">
         <Sparkles className="h-10 w-10 text-white" />
       </div>
     </motion.div>
