@@ -17,11 +17,10 @@ export default function ProjectsPage() {
   const { data: projects, isLoading } = useProjects();
   const [view, setView] = useState<"grid" | "list">("grid");
   const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
 
   const filteredProjects = useMemo(() => {
     if (!projects) return [];
-
     return projects.filter((project) => {
       const matchesSearch =
         project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -29,7 +28,8 @@ export default function ProjectsPage() {
           ?.toLowerCase()
           .includes(searchQuery.toLowerCase()) ||
         false;
-      const matchesStatus = !statusFilter || project.status === statusFilter;
+      const matchesStatus =
+        statusFilter === "all" || project.status === statusFilter;
       return matchesSearch && matchesStatus;
     });
   }, [projects, searchQuery, statusFilter]);
@@ -82,7 +82,9 @@ export default function ProjectsPage() {
         view={view}
         onViewChange={setView}
         onSearch={setSearchQuery}
-        onStatusFilter={setStatusFilter}
+        onStatusFilter={(status: string) => setStatusFilter(status)}
+        activeStatus={statusFilter}
+        searchQuery={searchQuery}
       />
 
       {/* Content */}

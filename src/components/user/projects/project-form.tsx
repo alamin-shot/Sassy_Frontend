@@ -1,3 +1,4 @@
+// frontend/src/components/user/projects/project-form.tsx
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -33,30 +34,27 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        alert("Image must be less than 5MB");
-        return;
-      }
-      if (!file.type.startsWith("image/")) {
-        alert("Only image files are allowed");
-        return;
-      }
-      setCoverImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setCoverImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Image must be less than 5MB");
+      return;
     }
+    if (!file.type.startsWith("image/")) {
+      alert("Only image files are allowed");
+      return;
+    }
+
+    setCoverImageFile(file);
+    const reader = new FileReader();
+    reader.onloadend = () => setCoverImage(reader.result as string);
+    reader.readAsDataURL(file);
   };
 
   const removeImage = () => {
     setCoverImage(null);
     setCoverImageFile(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const uploadImage = async (file: File): Promise<string | null> => {
@@ -64,17 +62,24 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
     formData.append("image", file);
 
     try {
-      const response = await fetch("/api/uploads/project-image", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/uploads/project-image`,
+        {
+          method: "POST",
+          credentials: "include",
+          body: formData,
         },
-        body: formData,
-      });
+      );
 
-      const data = await response.json();
-      if (data.success) {
-        return data.url;
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("Upload failed:", errorData.message);
+        return null;
+      }
+
+      const result = await response.json();
+      if (result.success && result.data?.url) {
+        return result.data.url;
       }
       return null;
     } catch (error) {
@@ -83,20 +88,16 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
     }
   };
 
-  // Only ONE onSubmit function
   const onSubmit = async (data: CreateProjectForm) => {
     setIsUploading(true);
+    let coverImageUrl: string | null = null;
 
-    let coverImageUrl = null;
     if (coverImageFile) {
       coverImageUrl = await uploadImage(coverImageFile);
     }
 
     create(
-      {
-        ...data,
-        coverImage: coverImageUrl,
-      },
+      { ...data, coverImage: coverImageUrl || undefined },
       {
         onSuccess: () => {
           setIsUploading(false);
@@ -114,12 +115,9 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       className="max-w-2xl mx-auto"
     >
-      <div
-        className="rounded-2xl border-2 border-border bg-card p-6"
-        style={{ boxShadow: "var(--shadow-hard)" }}
-      >
+      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-lg">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
             <FolderKanban className="h-5 w-5 text-primary" />
           </div>
           <div>
@@ -142,7 +140,7 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
                   <Image
                     src={coverImage}
                     alt="Project cover preview"
-                    className="w-full h-40 object-cover"
+                    className="w-full h-32 object-cover"
                     width={400}
                     height={160}
                   />
@@ -157,7 +155,7 @@ export default function ProjectForm({ onSuccess }: { onSuccess?: () => void }) {
               ) : (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex flex-col items-center justify-center w-full h-32 rounded-xl border-2 border-dashed border-border bg-muted/30 hover:border-primary/50 hover:bg-muted/50 transition-all cursor-pointer group"
+                  className="flex flex-col items-center justify-center w-full h-24 rounded-xl border-2 border-dashed border-border bg-muted/30 hover:border-primary/50 hover:bg-muted/50 transition-all cursor-pointer group"
                 >
                   <Upload className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors mb-2" />
                   <p className="text-sm text-muted-foreground group-hover:text-primary transition-colors">

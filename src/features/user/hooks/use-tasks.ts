@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { projectKeys } from "@/lib/query-keys";
 import * as taskService from "../services/tasks.service";
 import toast from "react-hot-toast";
+import type { Task } from "@/types";
 
 export const useProjectTasks = (projectId: string) => {
   return useQuery({
@@ -17,8 +18,8 @@ export const useCreateTask = (projectId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: Parameters<typeof taskService.createTask>[1]) =>
-      taskService.createTask(projectId, payload),
+    mutationFn: (payload: Record<string, unknown>) =>
+      taskService.createTask(projectId, payload as Partial<Task>),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: projectKeys.tasks(projectId) });
       toast.success("Task created");
@@ -27,31 +28,38 @@ export const useCreateTask = (projectId: string) => {
   });
 };
 
-export const useUpdateTask = () => {
+export const useUpdateTask = (projectId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
       taskId,
       ...data
-    }: { taskId: string } & Partial<
-      Parameters<typeof taskService.updateTask>[1]
-    >) => taskService.updateTask(taskId, data),
+    }: {
+      taskId: string;
+      status?: string;
+      position?: number;
+      title?: string;
+      description?: string;
+      priority?: string;
+      assignee?: string | null;
+      dueDate?: string | null;
+    }) => taskService.updateTask(projectId, taskId, data as Partial<Task>),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks"] }); // broad invalidation, then refine with queryKey factory
+      queryClient.invalidateQueries({ queryKey: projectKeys.tasks(projectId) });
       toast.success("Task updated");
     },
     onError: (error: Error) => toast.error(error.message),
   });
 };
 
-export const useDeleteTask = () => {
+export const useDeleteTask = (projectId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: taskService.deleteTask,
+    mutationFn: (taskId: string) => taskService.deleteTask(projectId, taskId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      queryClient.invalidateQueries({ queryKey: projectKeys.tasks(projectId) });
       toast.success("Task deleted");
     },
     onError: (error: Error) => toast.error(error.message),

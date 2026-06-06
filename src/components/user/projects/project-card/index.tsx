@@ -6,6 +6,7 @@ import { Calendar, Users, MoreVertical, FolderKanban } from "lucide-react";
 import ProgressRing from "./progress-ring";
 import TeamStack from "./team-stack";
 import type { Project } from "@/types";
+import Image from "next/image";
 
 interface ProjectCardProps {
   project: Project;
@@ -21,10 +22,38 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         )
       : 0);
 
-  const statusColors = {
-    active: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-    archived: "bg-slate-500/10 text-slate-500 border-slate-500/20",
-    pending: "bg-amber-500/10 text-amber-600 border-amber-500/20",
+  const getStatusStyle = (status: string) => {
+    const styleMap: Record<string, React.CSSProperties> = {
+      active: {
+        backgroundColor: "rgba(16, 185, 129, 0.3)",
+        color: "#059669",
+        border: "1px solid rgba(16, 185, 129, 0.5)",
+        fontWeight: "600",
+        letterSpacing: "0.5px",
+      },
+      archived: {
+        backgroundColor: "rgba(100, 116, 139, 0.3)",
+        color: "#475569",
+        border: "1px solid rgba(100, 116, 139, 0.5)",
+        fontWeight: "600",
+        letterSpacing: "0.5px",
+      },
+      deleted: {
+        backgroundColor: "rgba(239, 68, 68, 0.3)",
+        color: "#dc2626",
+        border: "1px solid rgba(239, 68, 68, 0.5)",
+        fontWeight: "600",
+        letterSpacing: "0.5px",
+      },
+      suspended: {
+        backgroundColor: "rgba(168, 85, 247, 0.3)",
+        color: "#9333ea",
+        border: "1px solid rgba(168, 85, 247, 0.5)",
+        fontWeight: "600",
+        letterSpacing: "0.5px",
+      },
+    };
+    return styleMap[status] || styleMap.active;
   };
 
   return (
@@ -48,15 +77,31 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <div className="relative z-10">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                  <FolderKanban className="h-5 w-5 text-primary" />
-                </div>
+                {project.coverImage ? (
+                  <Image
+                    src={project.coverImage || ""}
+                    alt={project.name}
+                    className="w-10 h-10 rounded-xl object-cover"
+                    width={40}
+                    height={40}
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+                    <FolderKanban className="h-5 w-5 text-primary" />
+                  </div>
+                )}
                 <div>
                   <h3 className="font-black tracking-tighter line-clamp-1">
                     {project.name}
                   </h3>
                   <span
-                    className={`text-xs px-2 py-0.5 rounded-full border ${statusColors[project.status as keyof typeof statusColors] || statusColors.active}`}
+                    className="inline-block text-xs px-2 py-0.5 rounded-full font-medium"
+                    style={{
+                      ...getStatusStyle(project.status),
+                      display: "inline-block",
+                      textDecoration: "none",
+                      whiteSpace: "nowrap",
+                    }}
                   >
                     {project.status}
                   </span>

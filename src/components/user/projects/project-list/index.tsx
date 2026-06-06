@@ -9,10 +9,38 @@ interface ProjectListProps {
   projects: Project[];
 }
 
-const statusColors = {
-  active: "bg-emerald-500/10 text-emerald-600",
-  archived: "bg-slate-500/10 text-slate-500",
-  pending: "bg-amber-500/10 text-amber-600",
+const getStatusStyle = (status: string) => {
+  const styleMap: Record<string, React.CSSProperties> = {
+    active: {
+      backgroundColor: "rgba(16, 185, 129, 0.3)",
+      color: "#059669",
+      border: "1px solid rgba(16, 185, 129, 0.5)",
+      fontWeight: "600",
+      letterSpacing: "0.5px",
+    },
+    archived: {
+      backgroundColor: "rgba(100, 116, 139, 0.3)",
+      color: "#475569",
+      border: "1px solid rgba(100, 116, 139, 0.5)",
+      fontWeight: "600",
+      letterSpacing: "0.5px",
+    },
+    deleted: {
+      backgroundColor: "rgba(239, 68, 68, 0.3)",
+      color: "#dc2626",
+      border: "1px solid rgba(239, 68, 68, 0.5)",
+      fontWeight: "600",
+      letterSpacing: "0.5px",
+    },
+    suspended: {
+      backgroundColor: "rgba(168, 85, 247, 0.3)",
+      color: "#9333ea",
+      border: "1px solid rgba(168, 85, 247, 0.5)",
+      fontWeight: "600",
+      letterSpacing: "0.5px",
+    },
+  };
+  return styleMap[status] || styleMap.active;
 };
 
 export default function ProjectList({ projects }: ProjectListProps) {
@@ -85,7 +113,13 @@ export default function ProjectList({ projects }: ProjectListProps) {
                   {/* Status */}
                   <div className="col-span-2">
                     <span
-                      className={`text-xs px-2 py-1 rounded-full ${statusColors[project.status as keyof typeof statusColors] || statusColors.active}`}
+                      className="inline-block text-xs px-2 py-1 rounded-full font-medium"
+                      style={{
+                        ...getStatusStyle(project.status),
+                        display: "inline-block",
+                        textDecoration: "none",
+                        whiteSpace: "nowrap",
+                      }}
                     >
                       {project.status}
                     </span>

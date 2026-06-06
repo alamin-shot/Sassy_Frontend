@@ -1,14 +1,19 @@
-import { Badge } from "@/components/shared/ui/badge"
+import { Badge } from "@/components/shared/ui/badge";
 import type { TaskPriority } from "@/types";
+import { AlertTriangle, ArrowDown, ArrowUp, Flame } from "lucide-react";
 
-const variantMap: Record<
+const priorityConfig: Record<
   TaskPriority,
-  "default" | "secondary" | "success" | "destructive" | "outline"
+  {
+    variant: "default" | "secondary" | "success" | "destructive" | "outline";
+    icon: React.ElementType;
+    label: string;
+  }
 > = {
-  low: "secondary",
-  medium: "default",
-  high: "destructive",
-  urgent: "destructive",
+  low: { variant: "secondary", icon: ArrowDown, label: "Low" },
+  medium: { variant: "default", icon: ArrowUp, label: "Medium" },
+  high: { variant: "destructive", icon: AlertTriangle, label: "High" },
+  urgent: { variant: "destructive", icon: Flame, label: "Urgent" },
 };
 
 export default function TaskPriorityBadge({
@@ -16,5 +21,12 @@ export default function TaskPriorityBadge({
 }: {
   priority: TaskPriority;
 }) {
-  return <Badge variant={variantMap[priority]}>{priority}</Badge>;
+  const config = priorityConfig[priority];
+  const Icon = config.icon;
+  return (
+    <Badge variant={config.variant} className="gap-1">
+      <Icon className="h-3 w-3" />
+      {config.label}
+    </Badge>
+  );
 }

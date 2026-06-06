@@ -31,15 +31,22 @@ export const createTask = async (
 };
 
 export const updateTask = async (
+  projectId: string,
   taskId: string,
   payload: Partial<Task>,
 ): Promise<Task> => {
-  const { data } = await api.patch<Task>(`/projects/tasks/${taskId}`, payload);
+  const { data } = await api.patch<Task>(
+    `/projects/${projectId}/tasks/${taskId}`,
+    payload,
+  );
   return data;
 };
 
-export const deleteTask = async (taskId: string): Promise<void> => {
-  await api.delete(`/projects/tasks/${taskId}`);
+export const deleteTask = async (
+  projectId: string,
+  taskId: string,
+): Promise<void> => {
+  await api.delete(`/projects/${projectId}/tasks/${taskId}`);
 };
 
 export const reorderTask = async (payload: {
@@ -47,6 +54,6 @@ export const reorderTask = async (payload: {
   newStatus: string;
   newPosition: number;
 }): Promise<Task> => {
-  const { data } = await api.patch<Task>("/projects/tasks/reorder", payload);
+  const { data } = await api.patch<Task>("/tasks/reorder", payload);
   return data;
 };

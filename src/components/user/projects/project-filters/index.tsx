@@ -1,3 +1,4 @@
+// frontend/src/components/user/projects/project-filters.tsx
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,27 +10,27 @@ interface ProjectFiltersProps {
   onViewChange: (view: "grid" | "list") => void;
   onSearch: (query: string) => void;
   onStatusFilter: (status: string) => void;
+  activeStatus: string;
+  searchQuery: string;
 }
 
-const statusOptions = ["all", "active", "pending", "archived"];
+const statusOptions = ["all", "active", "archived", "deleted"];
 
 export default function ProjectFilters({
   view,
   onViewChange,
   onSearch,
   onStatusFilter,
+  activeStatus,
+  searchQuery,
 }: ProjectFiltersProps) {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [activeStatus, setActiveStatus] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
 
   const handleStatusClick = (status: string) => {
-    setActiveStatus(status);
-    onStatusFilter(status === "all" ? "" : status);
+    onStatusFilter(status);
   };
 
   const handleSearch = (value: string) => {
-    setSearchQuery(value);
     onSearch(value);
   };
 
@@ -62,8 +63,8 @@ export default function ProjectFilters({
             onClick={() => onViewChange("grid")}
             className={`px-3 py-1.5 rounded-lg transition-all duration-200 ${
               view === "grid"
-                ? "bg-primary text-primary-foreground"
-                : "hover:bg-muted"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "hover:bg-muted text-muted-foreground"
             }`}
           >
             <Grid3x3 className="h-4 w-4" />
@@ -72,8 +73,8 @@ export default function ProjectFilters({
             onClick={() => onViewChange("list")}
             className={`px-3 py-1.5 rounded-lg transition-all duration-200 ${
               view === "list"
-                ? "bg-primary text-primary-foreground"
-                : "hover:bg-muted"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "hover:bg-muted text-muted-foreground"
             }`}
           >
             <List className="h-4 w-4" />
@@ -81,18 +82,19 @@ export default function ProjectFilters({
         </div>
 
         {/* Filter Button */}
-        <motion.button
-          whileTap={{ scale: 0.95 }}
+        <button
           onClick={() => setIsFilterOpen(!isFilterOpen)}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 transition-all duration-200 ${
-            isFilterOpen
+            isFilterOpen || activeStatus !== "all"
               ? "border-primary bg-primary/5 text-primary"
-              : "border-border bg-card hover:border-primary/30"
+              : "border-border bg-card hover:border-primary/30 text-muted-foreground"
           }`}
         >
           <Filter className="h-4 w-4" />
-          <span className="text-sm font-medium">Filter</span>
-        </motion.button>
+          <span className="text-sm font-medium">
+            Filter{activeStatus !== "all" ? `: ${activeStatus}` : ""}
+          </span>
+        </button>
       </div>
 
       {/* Filter Panel */}
@@ -114,11 +116,20 @@ export default function ProjectFilters({
                   <button
                     key={status}
                     onClick={() => handleStatusClick(status)}
-                    className={`px-3 py-1.5 rounded-lg text-sm capitalize transition-all duration-200 ${
+                    className="px-3 py-1.5 rounded-lg text-sm capitalize transition-all duration-200 font-medium"
+                    style={
                       activeStatus === status
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted/50 hover:bg-muted text-muted-foreground"
-                    }`}
+                        ? {
+                            backgroundColor: "hsl(262 83% 58%)",
+                            color: "hsl(210 40% 98%)",
+                            boxShadow: "0 0 0 3px hsl(262 83% 58% / 0.25)",
+                            fontWeight: "600",
+                          }
+                        : {
+                            backgroundColor: "hsl(210 40% 36%)",
+                            color: "hsl(215.4 16.3% 46.9%)",
+                          }
+                    }
                   >
                     {status}
                   </button>
